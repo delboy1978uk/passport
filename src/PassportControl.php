@@ -38,8 +38,8 @@ class PassportControl
     public function grantEntitlement(
         PassportInterface $passport,
         RoleInterface $role,
-        ResourceInterface $resource = null,
-        int $approvedBy = null,
+        ?ResourceInterface $resource = null,
+        ?int $approvedBy = null,
     ): PassportRole {
         $userId = $passport->getUserId();
         $resource ? $resourceId = $resource->getResourceId() : null;
