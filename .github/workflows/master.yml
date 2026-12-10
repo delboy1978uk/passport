@@ -19,7 +19,7 @@ jobs:
       matrix:
         php: ['8.2', '8.3']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -59,7 +59,7 @@ jobs:
         run: XDEBUG_MODE=coverage vendor/bin/codecept run Unit --coverage-xml --env=ci
 
       - name: Download Scrutinizer ocular.phar
-        run: composer require scrutinizer/ocular -W
+        run: composer global require uma/ocular --no-interaction --prefer-dist
 
       - name: Upload coverage
-        run: vendor/bin/ocular code-coverage:upload --format=php-clover tests/_output/coverage.xml
+        run: $HOME/.composer/vendor/bin/ocular code-coverage:upload --format=php-clover tests/_output/coverage.xml
