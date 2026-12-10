@@ -10,4 +10,7 @@ modules:
             dsn: 'mysql:host=%DB_HOST%;dbname=%DB_NAME%'
             user: '%DB_USER%'
             password: '%DB_PASSWORD%'
+            dump: tests/db.sql
+            populate: true
+            cleanup: true
 step_decorators: ~
