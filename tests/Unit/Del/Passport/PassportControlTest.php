@@ -39,10 +39,10 @@ class PassportControlTest extends Unit
 
         $container['db'] = [
             'driver' => 'pdo_mysql',
-            'host' => $_ENV['DB_HOST'],
-            'dbname' => $_ENV['DB_NAME'],
-            'user' => $_ENV['DB_USER'],
-            'password' => $_ENV['DB_PASSWORD']
+            'host' => getenv('DB_HOST'),
+            'dbname' => getenv('DB_NAME'),
+            'user' => getenv('DB_USER'),
+            'password' => getenv('DB_PASSWORD')
         ];
         $package = new BoneDoctrinePackage();
         $package->addToContainer($container);
