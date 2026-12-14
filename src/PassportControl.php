@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Del\Passport;
 
 use Del\Passport\Passport;
